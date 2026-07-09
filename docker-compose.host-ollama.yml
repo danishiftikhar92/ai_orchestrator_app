@@ -1,0 +1,10 @@
+# Use when Ollama already runs on the host (port 11434).
+# Start with: docker compose -f docker-compose.yml -f docker-compose.host-ollama.yml up --build
+services:
+  app:
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    depends_on: {}
+
+  ollama:
+    profiles: ["disabled"]
